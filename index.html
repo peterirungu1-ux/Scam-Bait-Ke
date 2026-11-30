@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f8f5">
+    <meta name="description" content="Learn to spot phishing, phone scams, fake jobs and more. Check suspicious messages privately with Scam Bait KE.">
+    <title>Scam Bait KE — Spot the scam. Stay safe.</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <nav class="nav wrap" aria-label="Main navigation">
+            <a class="brand" href="#" aria-label="Scam Bait KE home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.7 3.2 7.8 7.5 9.5 4.3-1.7 7.5-4.8 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
+                </span>
+                <span>Scam Bait <span>KE</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="#learn">Learn</a>
+                <a href="#stay-safe">Stay safe</a>
+                <a class="nav-cta" href="#checker">Check a message <span aria-hidden="true">→</span></a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-grid wrap">
+                <div>
+                    <span class="eyebrow">Your everyday scam shield</span>
+                    <h1>Spot the scam.<br><em>Stay one step</em><br>ahead.</h1>
+                    <p class="hero-copy">Suspicious text? Strange call? Learn the tricks scammers use, and get a quick, private check on a message before you act.</p>
+                    <div class="hero-actions">
+                        <a class="button" href="#checker">Check a message <span aria-hidden="true">→</span></a>
+                        <a class="text-link" href="#learn">Explore scam types</a>
+                    </div>
+                    <div class="trust-note">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>
+                        Your message stays in your browser. Nothing is uploaded.
+                    </div>
+                </div>
+
+                <section class="checker" id="checker" aria-labelledby="checker-title">
+                    <div class="checker-heading">
+                        <div>
+                            <h2 id="checker-title">Check a suspicious message</h2>
+                            <p>Paste a text, email, or message to look for warning signs.</p>
+                        </div>
+                        <span class="checker-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4M8 11h5M10.5 8.5v5"/></svg>
+                        </span>
+                    </div>
+                    <form id="message-form">
+                        <label class="field-label" for="message">Message to check</label>
+                        <textarea id="message" name="message" maxlength="5000" placeholder="Example: Your account will be blocked today. Verify now at this link and send your M-Pesa PIN..." required aria-describedby="privacy-note"></textarea>
+                        <div class="form-bottom">
+                            <button class="button" type="submit">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg>
+                                Check for warning signs
+                            </button>
+                            <span class="privacy" id="privacy-note">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>
+                                Private &amp; processed on this device
+                            </span>
+                        </div>
+                    </form>
+                    <div class="result" id="result" role="status" aria-live="polite" hidden></div>
+                </section>
+            </div>
+        </section>
+
+        <section class="section section-white" id="learn">
+            <div class="wrap">
+                <div class="section-heading">
+                    <span class="eyebrow">Know what to look for</span>
+                    <h2>Scams come in many forms.<br>Knowledge is your first defence.</h2>
+                    <p>Recognise common tactics and take a moment to verify before sharing money or personal information.</p>
+                </div>
+                <div class="scam-grid">
+                    <article class="scam-card">
+                        <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+                        <h3>Phishing &amp; smishing</h3>
+                        <p>Fake emails or SMS pretend to be a bank, delivery service, or government office to steal logins and personal details.</p>
+                    </article>
+                    <article class="scam-card">
+                        <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-4l-3 3-3-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M8 9h8M8 12h5"/></svg></span>
+                        <h3>Vishing &amp; impersonation</h3>
+                        <p>A caller claims to be from your bank, Safaricom, or an authority and pressures you to reveal a PIN, OTP, or account details.</p>
+                    </article>
+                    <article class="scam-card">
+                        <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 18h4"/></svg></span>
+                        <h3>Mobile money tricks</h3>
+                        <p>Fake payment confirmations, “reversal” requests, or calls asking you to approve a transaction or share your M-Pesa PIN.</p>
+                    </article>
+                    <article class="scam-card">
+                        <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 15h3"/></svg></span>
+                        <h3>Fake jobs &amp; advance fees</h3>
+                        <p>Unrealistic job offers or prize claims ask you to pay a registration, training, or “release” fee upfront.</p>
+                    </article>
+                    <article class="scam-card">
+                        <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M5.6 5.6l2.1 2.1M3 12h3m12 0h3m-2.6-6.4-2.1 2.1M8 16l-2 5 6-3 6 3-2-5"/><path d="M8 12a4 4 0 1 1 8 0c0 2-1 2-1 4H9c0-2-1-2-1-4Z"/></svg></span>
+                        <h3>Investment &amp; crypto scams</h3>
+                        <p>Promises of guaranteed or unusually high returns, often paired with urgency or requests to recruit friends.</p>
+                    </article>
+                    <article class="scam-card">
+                        <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></span>
+                        <h3>Account takeovers &amp; hacks</h3>
+                        <p>Scammers may trick you into sharing a code or clicking a harmful link to access your accounts. Never share one-time codes.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section steps-section" id="stay-safe">
+            <div class="wrap">
+                <div class="section-heading">
+                    <span class="eyebrow">Pause. Check. Protect.</span>
+                    <h2>Four habits that make a difference.</h2>
+                    <p>A few seconds of caution can protect your money, identity, and accounts.</p>
+                </div>
+                <div class="steps">
+                    <article class="step"><span class="step-number">01</span><h3>Pause before you act</h3><p>Urgency, threats, and “act now” pressure are common tricks. Take a breath before responding.</p></article>
+                    <article class="step"><span class="step-number">02</span><h3>Verify independently</h3><p>Contact the organisation using its official app, website, or a number you already trust—not the message link.</p></article>
+                    <article class="step"><span class="step-number">03</span><h3>Keep secrets secret</h3><p>Never share your PIN, password, or one-time code. A genuine support agent should not ask for them.</p></article>
+                    <article class="step"><span class="step-number">04</span><h3>Report and get help</h3><p>If you sent money or shared details, contact your provider or bank immediately and secure affected accounts.</p></article>
+                </div>
+                <div class="help-banner help-banner-spaced">
+                    <div>
+                        <h2>Think you’ve been targeted?</h2>
+                        <p>Stop replying, don’t send more money, and report it to the relevant service or authorities.</p>
+                    </div>
+                    <a href="https://www.dci.go.ke/" target="_blank" rel="noopener noreferrer">Visit Kenya DCI →</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-inner wrap">
+            <p><span class="footer-brand">Scam Bait KE</span> · Awareness, not a substitute for official advice.</p>
+            <p>Message checks run in your browser and are not definitive. When unsure, verify with the organisation directly.</p>
+        </div>
+    </footer>
+
+    <script>
+        const form = document.getElementById("message-form");
+        const messageField = document.getElementById("message");
+        const result = document.getElementById("result");
+
+        const indicators = [
+            {
+                pattern: /\b(?:share|send|tell|provide|reply with|enter|confirm|give)\b.{0,45}\b(?:pin|one[- ]time password|otp|verification code|security code|password)\b|\b(?:pin|one[- ]time password|otp|verification code|security code|password)\b.{0,45}\b(?:share|send|tell|provide|reply with|enter|confirm|give)\b/i,
+                detail: "It appears to ask for a PIN, password, or security code. Never share these with someone who contacts you."
+            },
+            {
+                pattern: /\b(?:click|tap|open|visit|verify|confirm|update|log ?in)\b.{0,55}\b(?:link|account|details|here|below|now)\b|\bhttps?:\/\/|www\./i,
+                detail: "It asks you to follow a link or verify details. Open the official app or type the known website address yourself."
+            },
+            {
+                pattern: /\b(?:urgent|immediately|within \d+ (?:minutes?|hours?)|act now|today only|expires? today|last warning|final notice|will be (?:blocked|suspended|closed))\b/i,
+                detail: "It uses urgency or a threat to rush you. Pause and verify through an independent, official channel."
+            },
+            {
+                pattern: /\b(?:send|transfer|deposit|pay)\b.{0,45}\b(?:money|cash|kes|ksh|shillings|fee|funds|payment|mpesa|m-pesa)\b|\b(?:registration|processing|release|activation|training)\s+fee\b|\b(?:mpesa|m-pesa)\b.{0,45}\b(?:pin|reverse|reversal|send|pay|confirm)\b/i,
+                detail: "It may involve a payment, fee, or mobile-money action. Confirm directly with the service before sending or approving anything."
+            },
+            {
+                pattern: /\b(?:guaranteed|risk[- ]free|double your money|easy money|huge profit|too good to be true|winning prize|you have won|claim your prize)\b/i,
+                detail: "It promises unusually easy money or a prize. Unexpected winnings and guaranteed returns are common scam lures."
+            },
+            {
+                pattern: /\b(?:keep (?:this )?secret|don't tell anyone|do not tell anyone|share this code|send me the code|approve the request)\b/i,
+                detail: "It asks for secrecy, a code, or approval. Don’t share verification codes or approve requests you didn’t start."
+            },
+            {
+                pattern: /\b(?:job offer|work from home|hiring immediately|no experience required|daily earnings)\b/i,
+                detail: "It advertises a job or easy income. Research the employer and be wary of upfront fees or requests for sensitive details."
+            }
+        ];
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const text = messageField.value.trim();
+            if (!text) {
+                messageField.focus();
+                return;
+            }
+
+            const matches = indicators.filter((item) => item.pattern.test(text));
+            const score = matches.length;
+            let level;
+            let title;
+            let summary;
+
+            if (score >= 3) {
+                level = "high";
+                title = "Several strong warning signs";
+                summary = "This message looks suspicious. Don’t click links, send money, or share personal information. Verify with the organisation using a contact method you already trust.";
+            } else if (score >= 1) {
+                level = "medium";
+                title = "Some warning signs found";
+                summary = "This message may be risky. The indicators below are reasons to pause and verify independently before taking action.";
+            } else {
+                level = "low";
+                title = "No common warning signs detected";
+                summary = "This check did not find the patterns it looks for. That does not prove the message is safe—scams can be convincing and use new tactics.";
+            }
+
+            result.className = `result risk-${level}`;
+            result.replaceChildren();
+
+            const heading = document.createElement("h3");
+            heading.className = "result-title";
+            heading.textContent = title;
+            const explanation = document.createElement("p");
+            explanation.textContent = summary;
+            result.append(heading, explanation);
+
+            if (matches.length) {
+                const list = document.createElement("ul");
+                matches.forEach((match) => {
+                    const item = document.createElement("li");
+                    item.textContent = match.detail;
+                    list.append(item);
+                });
+                result.append(list);
+            }
+            result.hidden = false;
+        });
+    </script>
+</body>
+</html>
