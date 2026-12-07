@@ -46,7 +46,8 @@
                     <div class="checker-heading">
                         <div>
                             <h2 id="checker-title">Check a suspicious message</h2>
-                            <p>Paste a text, email, or message to look for warning signs.</p>
+                            <p>Paste a text, email, or calls transcript to see if it contains common scam warning signs
+    .</p>
                         </div>
                         <span class="checker-icon" aria-hidden="true">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4M8 11h5M10.5 8.5v5"/></svg>
@@ -151,32 +152,47 @@
 
         const indicators = [
             {
-                pattern: /\b(?:share|send|tell|provide|reply with|enter|confirm|give)\b.{0,45}\b(?:pin|one[- ]time password|otp|verification code|security code|password)\b|\b(?:pin|one[- ]time password|otp|verification code|security code|password)\b.{0,45}\b(?:share|send|tell|provide|reply with|enter|confirm|give)\b/i,
-                detail: "It appears to ask for a PIN, password, or security code. Never share these with someone who contacts you."
+                pattern: /\b(?:share|send|tell|provide|reply with|enter|confirm|give|text|submit)\b.{0,65}\b(?:pin|one[- ]time password|otp|verification code|security code|password|passcode|login details)\b|\b(?:pin|one[- ]time password|otp|verification code|security code|password|passcode|login details)\b.{0,65}\b(?:share|send|tell|provide|reply with|enter|confirm|give|text|submit)\b/i,
+                detail: "It appears to ask for a PIN, password, or security code. Legitimate organisations should not ask you to share these.",
+                strong: true
+            },
+            {
+                pattern: /\b(?:send|share|provide|reply with|enter|confirm|give|submit)\b.{0,55}\b(?:national id|id number|passport number|bank details|account number|card number|cvv|date of birth|personal details)\b|\b(?:national id|id number|passport number|bank details|account number|card number|cvv|date of birth|personal details)\b.{0,55}\b(?:send|share|provide|reply with|enter|confirm|give|submit)\b/i,
+                detail: "It appears to request sensitive personal or financial information. Verify the request using the organisation's official contact details.",
+                strong: true
             },
             {
                 pattern: /\b(?:click|tap|open|visit|verify|confirm|update|log ?in)\b.{0,55}\b(?:link|account|details|here|below|now)\b|\bhttps?:\/\/|www\./i,
-                detail: "It asks you to follow a link or verify details. Open the official app or type the known website address yourself."
+                detail: "It contains a link or asks you to act on an account or personal details. Links and account updates can be legitimate, but verify through the official app or known website."
             },
             {
-                pattern: /\b(?:urgent|immediately|within \d+ (?:minutes?|hours?)|act now|today only|expires? today|last warning|final notice|will be (?:blocked|suspended|closed))\b/i,
+                pattern: /\b(?:urgent|immediately|within \d+ (?:minutes?|hours?|days?)|act now|today only|expires? today|last warning|final notice|will be (?:blocked|suspended|closed)|limited time|immediate action|account (?:blocked|suspended|closed)|respond now)\b/i,
                 detail: "It uses urgency or a threat to rush you. Pause and verify through an independent, official channel."
             },
             {
-                pattern: /\b(?:send|transfer|deposit|pay)\b.{0,45}\b(?:money|cash|kes|ksh|shillings|fee|funds|payment|mpesa|m-pesa)\b|\b(?:registration|processing|release|activation|training)\s+fee\b|\b(?:mpesa|m-pesa)\b.{0,45}\b(?:pin|reverse|reversal|send|pay|confirm)\b/i,
-                detail: "It may involve a payment, fee, or mobile-money action. Confirm directly with the service before sending or approving anything."
+                pattern: /\b(?:send|transfer|deposit|pay)\b.{0,55}\b(?:money|cash|kes|ksh|shillings|fee|funds|payment|mpesa|m-pesa|wallet)\b|\b(?:registration|processing|release|activation|training|delivery|withdrawal)\s+fee\b|\b(?:mpesa|m-pesa)\b.{0,55}\b(?:pin|reverse|reversal|send|pay|confirm|refund)\b|\b(?:reverse|refund)\b.{0,35}\b(?:payment|transaction|mpesa|m-pesa)\b/i,
+                detail: "It may involve a payment, upfront fee, or mobile-money reversal. Confirm directly with the service before sending or approving anything.",
             },
             {
-                pattern: /\b(?:guaranteed|risk[- ]free|double your money|easy money|huge profit|too good to be true|winning prize|you have won|claim your prize)\b/i,
+                pattern: /\b(?:guaranteed|risk[- ]free|double your money|easy money|huge profit|too good to be true|winning prize|you have won|you've won|claim your prize|investment opportunity|daily returns|secret investment)\b/i,
                 detail: "It promises unusually easy money or a prize. Unexpected winnings and guaranteed returns are common scam lures."
             },
             {
-                pattern: /\b(?:keep (?:this )?secret|don't tell anyone|do not tell anyone|share this code|send me the code|approve the request)\b/i,
+                pattern: /\b(?:keep (?:this )?secret|don't tell anyone|do not tell anyone|share this code|send me the code|approve the request|approve the (?:payment|transaction)|install (?:this )?(?:app|apk)|download (?:this )?app|remote access)\b/i,
                 detail: "It asks for secrecy, a code, or approval. Don’t share verification codes or approve requests you didn’t start."
             },
             {
-                pattern: /\b(?:job offer|work from home|hiring immediately|no experience required|daily earnings)\b/i,
-                detail: "It advertises a job or easy income. Research the employer and be wary of upfront fees or requests for sensitive details."
+                pattern: /\b(?:job offer|work from home|hiring immediately|no experience required|daily earnings|earn \w+ per day|remote job)\b/i,
+                detail: "It advertises a job or easy income. Research the employer independently and be wary of upfront fees or requests for sensitive details."
+            },
+            {
+                pattern: /\b(?:safaricom|mpesa|m-pesa|kenya revenue authority|kra|your bank|bank security|account department|customer care)\b.{0,70}\b(?:verify|confirm|suspend|blocked|update|claim|payment|pin|account|details)\b|\b(?:verify|confirm|suspend|blocked|update|claim|payment|pin|account|details)\b.{0,70}\b(?:safaricom|mpesa|m-pesa|kenya revenue authority|kra|your bank|bank security|account department|customer care)\b/i,
+                detail: "It refers to a bank, mobile-money provider, or government service while asking you to take action. Check through that organisation's official app or contact details."
+            },
+            {
+                pattern: /\b(?:pay|send|transfer|deposit)\b.{0,45}\b(?:to get|to receive|to unlock|to release|to claim)\b|\b(?:pay|send|transfer|deposit)\b.{0,45}\b(?:prize|grant|loan|job|parcel|inheritance|reward)\b/i,
+                detail: "It appears to ask for money before you receive a prize, grant, loan, job, or delivery. Upfront payment requests are a common scam tactic.",
+                strong: true
             }
         ];
 
@@ -189,23 +205,22 @@
             }
 
             const matches = indicators.filter((item) => item.pattern.test(text));
-            const score = matches.length;
             let level;
             let title;
             let summary;
 
-            if (score >= 3) {
+            if (matches.some((match) => match.strong) || matches.length >= 3) {
                 level = "high";
-                title = "Several strong warning signs";
-                summary = "This message looks suspicious. Don’t click links, send money, or share personal information. Verify with the organisation using a contact method you already trust.";
-            } else if (score >= 1) {
+                title = "Likely scam — strong warning signs found";
+                summary = "This message contains patterns commonly used in scams. Don’t click links, send money, or share personal information. Verify with the organisation using a contact method you already trust.";
+            } else if (matches.length === 1) {
                 level = "medium";
-                title = "Some warning signs found";
-                summary = "This message may be risky. The indicators below are reasons to pause and verify independently before taking action.";
+                title = "Possible scam — a warning sign was found";
+                summary = "One pattern commonly associated with scams was detected. Read the reason below and verify independently before taking action.";
             } else {
                 level = "low";
-                title = "No common warning signs detected";
-                summary = "This check did not find the patterns it looks for. That does not prove the message is safe—scams can be convincing and use new tactics.";
+                title = "No common scam signs detected";
+                summary = "Why it was not flagged: this message did not match the common patterns this checker looks for, such as requests for PINs or personal details, upfront payments, pressure to act quickly, or suspicious prize and investment claims. This does not prove it is safe—scams can use new tactics, so verify unexpected requests through official channels.";
             }
 
             result.className = `result risk-${level}`;
